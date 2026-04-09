@@ -26,10 +26,10 @@ Elle permet d'ajouter, cocher et supprimer des livres à lire.
 
 ```bash
 # Créer le projet
-npx create-react-app mon-projet-react
+npx create-react-app ma-bibliotheque
 
 # Aller dans le dossier
-cd mon-projet-react
+cd ma-bibliotheque
 
 # Installer React Router
 npm install react-router-dom
@@ -45,7 +45,7 @@ L'application s'ouvre sur **http://localhost:3000**
 ##  Structure du projet
 
 ```
-mon-projet-react/
+ma-bibliotheque/
 ├── public/
 │   └── index.html
 └── src/
