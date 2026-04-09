@@ -1,70 +1,161 @@
-# Getting Started with Create React App
+#  Ma Bibliothèque — TP React Option A
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Projet pédagogique réalisé dans le cadre du cours React (3ème année, S6).
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 📋 Description
 
-### `npm start`
+**Ma Bibliothèque** est une application To-Do List sur le thème des livres.  
+Elle permet d'ajouter, cocher et supprimer des livres à lire.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Fonctionnalités
+- ➕ Ajouter un livre à la liste
+- ✅ Cocher un livre comme "lu"
+- 🗑️ Supprimer un livre
+- 📊 Compteur de livres lus
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🚀 Lancer le projet
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Prérequis
+- [Node.js](https://nodejs.org) installé sur votre machine
 
-### `npm run build`
+### Installation
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+# Créer le projet
+npx create-react-app mon-projet-react
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# Aller dans le dossier
+cd mon-projet-react
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Installer React Router
+npm install react-router-dom
 
-### `npm run eject`
+# Lancer l'application
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+L'application s'ouvre sur **http://localhost:3000**
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+##  Structure du projet
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
+mon-projet-react/
+├── public/
+│   └── index.html
+└── src/
+    ├── App.js              → Gestion globale du state
+    ├── App.css             → Styles de l'application
+    └── components/
+        ├── LivreForm.js    → Formulaire d'ajout de livre
+        ├── LivreList.js    → Liste de tous les livres
+        └── LivreItem.js    → Un seul élément de la liste
+```
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Demonstration video
 
-To learn React, check out the [React documentation](https://reactjs.org/).
 
-### Code Splitting
+https://github.com/user-attachments/assets/3b643b86-355a-4c2d-94e2-b696024d163d
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
 
-### Analyzing the Bundle Size
+---
+##  Rôle de chaque composant
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+| Composant | Rôle |
+|-----------|------|
+| `App.js` | Contient le state `livres` et toutes les fonctions |
+| `LivreForm.js` | Formulaire contrôlé avec `useState` |
+| `LivreList.js` | Affiche la liste avec `map()` |
+| `LivreItem.js` | Affiche un livre avec checkbox et bouton supprimer |
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## ⚙️ Fonctionnement du state
 
-### Advanced Configuration
+Toutes les données sont gérées dans `App.js` :
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```js
+const [livres, setLivres] = useState([]);
+```
 
-### Deployment
+### Ajouter un livre
+```js
+const ajouterLivre = (texte) => {
+  const nouveauLivre = { id: Date.now(), texte, terminee: false };
+  setLivres([...livres, nouveauLivre]);
+};
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Cocher / décocher un livre
+```js
+const changerEtat = (id) => {
+  setLivres(
+    livres.map((l) =>
+      l.id === id ? { ...l, terminee: !l.terminee } : l
+    )
+  );
+};
+```
 
-### `npm run build` fails to minify
+### Supprimer un livre
+```js
+const supprimerLivre = (id) => {
+  setLivres(livres.filter((l) => l.id !== id));
+};
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+
+##  Concepts React utilisés
+
+| Concept | Fichier | Explication |
+|---------|---------|-------------|
+| `useState` | `App.js`, `LivreForm.js` | Gestion de l'état local |
+| `props` | `LivreList.js`, `LivreItem.js` | Transmission de données |
+| `map()` | `LivreList.js` | Affichage dynamique de la liste |
+| `filter()` | `App.js` | Suppression d'un élément |
+| `e.preventDefault()` | `LivreForm.js` | Empêche le rechargement de page |
+| `onChange` | `LivreForm.js` | Formulaire contrôlé |
+| `key` | `LivreList.js` | Identifiant unique pour React |
+| `className` | Tous | Style CSS en JSX |
+
+---
+
+##  Style CSS
+
+Thème **bibliothèque / papier ancien** :
+- Fond beige clair `#fdf6ec`
+- Couleur principale marron `#7b4f2e`
+- Bordure gauche dorée sur chaque livre
+- Livre lu : texte barré + fond grisé
+- Bouton supprimer en rouge
+
+---
+
+## 🗂️ Flux de données
+
+```
+App.js  (state: livres)
+  │
+  ├──> LivreForm.js    reçoit : ajouterTache()
+  │
+  └──> LivreList.js    reçoit : taches, changerEtat(), supprimerTache()
+            │
+            └──> LivreItem.js  reçoit : tache, changerEtat(), supprimerTache()
+```
+
+---
+
+
+## 👤 Auteur
+
+- **Étudiant :** SALMA LAOUY
+- **Filiere :** 3ème année CLE informatique ENS MARRAKECH 
+- **Date :** 2025/2026
